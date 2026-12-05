@@ -1,0 +1,11 @@
+# Harness local runtime & RAG database (Phase 2)
+.harness/rag.db
+.harness/rag.db-shm
+.harness/rag.db-wal
+.harness/cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
