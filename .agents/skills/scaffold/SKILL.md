@@ -1,6 +1,6 @@
 ---
 name: scaffold
-description: Create the complete code architecture before implementation for an active OpenSpec change. Generates real stubbed source files with step-by-step comments for new modules, keeps existing files non-breaking, and writes openspec/changes/<name>/scaffold.md with a Mermaid phase diagram and explicit justifications for every architectural decision. Run optionally after opsx-propose and before /tests or opsx-apply.
+description: Create the complete code architecture before implementation for an active OpenSpec change. Generates real stubbed source files with imperative section comments for new modules, keeps existing files non-breaking, and writes openspec/changes/<name>/scaffold.md with a Mermaid phase diagram and explicit justifications for every architectural decision. Run optionally after opsx-propose and before /tests or opsx-apply.
 ---
 
 # Harness `/scaffold` — Pre-Implementation Architecture Scaffolding
@@ -29,10 +29,12 @@ Create the actual directories and source files in the project's source tree foll
 
 - **Module / Public API Docstrings:** Clear contract, inputs, outputs, and error behavior.
 - **Complete Types, Interfaces & Function/Class Signatures:** Accurate parameter types, return types, and exports so the full architecture is concrete and type-checkable.
-- **Step-by-Step Section Comments:** Inside every non-trivial function/method body, write numbered step comments describing each logical step in execution order (e.g., `// Step 1: Validate request payload against schema`, `// Step 2: Check authorization boundary`, ...).
-  - **Important:** These step comments are **permanent section markers** — `opsx-apply` will fill in code beneath each comment and keep the comments in the final implementation. Write them clearly and concisely.
+- **Imperative Section Comments (No `Step X:` Prefixes):** Inside every non-trivial function/method body, write concise, imperative section comments in execution order (e.g., `// Validate request payload against schema`, `// Check authorization boundary`, `// Persist updated record`).
+  - Do **not** prefix comments with repetitive numbering like `Step 1:` or `Step 2:`.
+  - Leave a **blank line directly underneath each section comment** so every comment clearly owns the implementation slot immediately below it (preventing `opsx-apply` from accidentally placing code above a comment).
+  - **Important:** These section comments are **permanent section markers** — `opsx-apply` will fill in code directly beneath each comment and keep the comments in the final implementation.
 - **Unimplemented Placeholder:** End each stubbed function body with the idiomatic unimplemented marker for the project's language (e.g., `throw new Error("TODO: Not implemented")` in TS/JS, `raise NotImplementedError("TODO")` in Python, `todo!()` in Rust).
-- **No Premature Implementation:** Do **not** write real business logic during `/scaffold`. Only structural scaffolding, types, signatures, and step comments.
+- **No Premature Implementation:** Do **not** write real business logic during `/scaffold`. Only structural scaffolding, types, signatures, and section comments.
 
 ### 2. Existing Source Files → Strict Non-Breaking Policy
 

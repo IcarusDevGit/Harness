@@ -10,3 +10,6 @@ Thumbs.db
 *.swp
 *.swo
 SPEC.md
+
+# Local design notes
+SPEC.md

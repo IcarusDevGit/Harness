@@ -27,34 +27,37 @@ When a local RAG MCP server or retrieval tool is configured for this repository:
 
 ### 3. Spec-Driven Development Workflow
 
-Harness extends standard **OpenSpec** (`opsx-*`) with three companion skills located in `.agents/skills/`:
+Harness extends standard **OpenSpec** (`opsx-*`) with four companion skills located in `.agents/skills/`:
 
 ```text
 opsx-explore
   └─► /review (optional)         — critique idea in chat before proposing
         └─► opsx-propose
               ├─► /review (optional)     — critique proposal/specs/design → review.md
-              └─► /scaffold (optional)   — stub architecture + step comments → scaffold.md
+              └─► /scaffold (optional)   — stub architecture + section comments → scaffold.md
                     └─► /tests           — test plan matrix + failing TDD tests → tests.md
                           └─► opsx-apply — implement stubs & make all tests pass
-                                └─► opsx-archive
+                                └─► /walkthrough (optional) — explain what works & how to use/test it
+                                      └─► opsx-archive
 ```
 
 #### Workflow Rules & Handoffs
 
 - **`/review` (Optional):** Run after `opsx-explore` to stress-test an idea, or after `opsx-propose` / `/scaffold` to audit an active change. When an active change exists, findings are written to `openspec/changes/<name>/review.md`.
-- **`/scaffold` (Optional, post-`opsx-propose`):** Exposes the full code architecture *before* implementation. Creates real stubbed source files for new modules, keeps existing files non-breaking, and writes `openspec/changes/<name>/scaffold.md` with a Mermaid phase diagram and explicit justifications for every architectural decision.
+- **`/scaffold` (Optional, post-`opsx-propose`):** Exposes the full code architecture *before* implementation. Creates real stubbed source files for new modules with plain imperative section comments, keeps existing files non-breaking, and writes `openspec/changes/<name>/scaffold.md` with a Mermaid phase diagram and explicit justifications for every architectural decision.
 - **`/tests` (Post-`opsx-propose` or post-`/scaffold`):** Produces both `openspec/changes/<name>/tests.md` (requirements-mapped test matrix) and real executable failing test files (TDD).
 - **`opsx-apply` Handoff:**
-  - Fill in stubbed function/method bodies created by `/scaffold` while **preserving all step-by-step comments permanently** as section markers.
+  - Fill in stubbed function/method bodies created by `/scaffold` while **preserving all section comments permanently** as section markers.
+  - Always place each block's implementation **immediately below** its section comment (never above it), separated from the next section comment by a blank line. Before finishing `opsx-apply`, verify that every preserved section comment sits directly above the code block it describes.
   - Follow all planned edits documented in `scaffold.md` for existing files.
   - Do not mark a change complete until all tests defined by `/tests` pass.
+- **`/walkthrough` (Optional, post-`opsx-apply`):** Run on demand when you want a concise tour of all working functionalities, copy-pasteable usage examples, and how to test them.
 
 ### 4. Code Commenting Norms
 
-1. **Preserve `/scaffold` Step Comments Permanently:** Step-by-step comments written during `/scaffold` (e.g., `// Step 1: Validate input payload`) MUST be kept in the final implemented code as living section markers explaining each logical step. Only update a step comment if the step's logic intentionally changes.
+1. **Preserve `/scaffold` Section Comments Permanently:** Imperative section comments written during `/scaffold` (e.g., `// Validate input payload`, `# Persist updated session log`) MUST be kept in the final implemented code as living section markers explaining each logical block. Do **not** prefix them with repetitive numbering like `Step 1:` / `Step 2:`. Always place the implementation code **directly below** its corresponding comment (never above it), and only update a section comment if that block's logic intentionally changes.
 2. **Public API Docstrings:** Every exported module, class, function, or public interface must include a concise docstring describing its contract, inputs, outputs, and error behavior.
-3. **Why, Not Mechanical What:** Outside of step section markers, add brief inline comments only for non-obvious invariants, edge cases, performance trade-offs, or external constraints. Do not narrate trivial syntax.
+3. **Why, Not Mechanical What:** Outside of section markers, add brief inline comments only for non-obvious invariants, edge cases, performance trade-offs, or external constraints. Do not narrate trivial syntax.
 
 ### 5. Semantic Naming Norms (Language-Agnostic)
 
