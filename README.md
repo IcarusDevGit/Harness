@@ -68,18 +68,13 @@ atlas project slice check
 ### 3. MCP Server Configuration
 
 - **Agent-agnostic / per-repo MCP hosts (Claude Code, Cursor, etc.):** [.mcp.json](./.mcp.json) is already included at the repo root and launches `atlas mcp` using the repository as the working directory.
-- **Global MCP hosts (Antigravity `~/.gemini/config/mcp_config.json`):** Register `atlas mcp` in your global MCP config pointing at the target project when needed:
+- **Global MCP hosts (Antigravity `~/.gemini/config/mcp_config.json`):** Run the included helper from the project root to point `atlas-live-lens` at your new project automatically (no manual JSON editing needed):
 
-```json
-{
-  "mcpServers": {
-    "atlas-live-lens": {
-      "command": "atlas",
-      "args": ["mcp", "--project", "C:\\Dev\\MyProject"]
-    }
-  }
-}
+```powershell
+python .harness/bind_mcp.py
 ```
+
+*(Then reload MCP servers in the IDE if it is already open.)*
 
 > **Note:** Keep `.harness/rag.yaml` committed (it is portable and fail-closed with `atlas.include: []` by default) and keep `.harness/rag.db*` gitignored.
 

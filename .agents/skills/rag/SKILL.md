@@ -18,7 +18,8 @@ Inspect, bootstrap, re-index, and curate the project's **Atlas Live Lens** RAG (
 Infer the user's intent from their prompt (or default to **1. Health & Bootstrap** when invoked with no arguments):
 
 ### 1. Health Check & Bootstrap (`status` / `init`)
-1. Check MCP availability first: if `rag_status` is available, call it. Otherwise run `atlas project status --json` via CLI.
+1. Check MCP availability first: if `rag_status` is available, call it.
+   - If MCP tools are not connected yet (or point to a different project) and the user is in Antigravity, offer/run `python .harness/bind_mcp.py` to automatically bind `~/.gemini/config/mcp_config.json` to the current repository, then run `atlas project status --json` via CLI.
    - If `atlas` is not found on `PATH`, report that clearly and instruct the user to install Atlas globally (e.g., `uv tool install --editable <path-to-atlas>`).
 2. Verify `.harness/rag.yaml` exists at the repository root. If missing, run `atlas project init`.
 3. Cross-check `local.include` in `.harness/rag.yaml` against `Source Root` in `AGENTS.md` (`## Project-Specific`):
@@ -53,8 +54,9 @@ Infer the user's intent from their prompt (or default to **1. Health & Bootstrap
 Include the relevant commands in your summary when helpful so the user can operate the RAG directly from the terminal:
 
 ```bash
-# Project manifest & local index
+# Project manifest, MCP bind & local index
 atlas project init                 # Create default .harness/rag.yaml
+python .harness/bind_mcp.py        # Bind Antigravity global mcp_config.json to this project
 atlas project index                # Index local specs, RFCs, changes, and code
 atlas project status               # Inspect local & central DB health
 
