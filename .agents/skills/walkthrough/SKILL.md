@@ -38,3 +38,4 @@ Present the walkthrough in chat using these sections:
 
 ### 4. Notes & Limitations *(omit if none)*
 - Any intentionally deferred items, known edge-case caveats, or cleanup tips (e.g., where temporary data files are written).
+- If the change introduced or modified specs, RFCs, or major source modules, remind the user (or offer) to run `rag_index` / `atlas project index` after `opsx-archive` to keep `.harness/rag.db` fresh.

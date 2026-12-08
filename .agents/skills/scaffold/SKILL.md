@@ -19,7 +19,7 @@ Expose the entire code architecture, module structure, interfaces, and step-by-s
    - `design.md`
    - `tasks.md`
    - `review.md` (if `/review` was run)
-4. Query local RAG (if configured) or check `openspec/specs/` and `docs/rfcs/` for existing system contracts and architectural constraints.
+4. Query **Atlas Live Lens** (`rag_search` across `spec`, `rfc`, `code`, and allowed `atlas` Slices — or `rag_lookup` for structured study references) to align module boundaries, interfaces, and patterns with existing contracts. Verify any `is_potentially_stale: true` `code` hit on disk; if MCP tools are unavailable, inspect `openspec/specs/` and `docs/rfcs/` directly.
 
 ## Scaffolding Rules
 

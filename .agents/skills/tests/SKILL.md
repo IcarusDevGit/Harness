@@ -19,6 +19,7 @@ Define the complete verification contract for an active OpenSpec change **before
    - `design.md`
    - `review.md` (if present — mine `[Critical]` and `[High]` edge cases and security findings)
    - `scaffold.md` and stubbed source files (if `/scaffold` was run — use exact exported types and signatures)
+4. Query **Atlas Live Lens** (`rag_search` with `tier="spec"` and `tier="rfc"`) when MCP tools are available to check cross-cutting invariants, error contracts, and non-functional requirements that new tests must preserve. Fall back to reading `openspec/specs/` and `docs/rfcs/` directly if MCP is not connected.
 
 ## Test Definition Procedure
 

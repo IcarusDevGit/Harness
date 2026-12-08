@@ -1,0 +1,12 @@
+version: 1
+local:
+  include:
+    - openspec/specs/
+    - docs/rfcs/
+    - openspec/changes/
+    - src/
+  exclude:
+    - openspec/changes/archive/
+atlas:
+  include: []
+  exclude: []

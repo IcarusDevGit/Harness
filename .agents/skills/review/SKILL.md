@@ -10,7 +10,10 @@ Critically evaluate a proposed idea or active OpenSpec change **before implement
 ## Prerequisites & Context Gathering
 
 1. Check `AGENTS.md` (especially `## Project-Specific`) for domain constraints, stack details, and module boundaries.
-2. If a local RAG is available, query it first for relevant `openspec/specs/` and `docs/rfcs/` constraints. Otherwise, scan `openspec/specs/` and `docs/rfcs/` directly.
+2. Query **Atlas Live Lens** first when MCP tools are connected:
+   - Call `rag_search` (targeting `tier="spec"`, `tier="rfc"`, and optionally `tier="atlas"` for reference architecture/security notes) and `rag_lookup` if relevant Snipper Slices are enabled.
+   - Remember that local `spec` and `rfc` hits always take precedence over external `atlas` notes, and verify any `is_potentially_stale: true` `code` hit directly on disk.
+   - If MCP tools are unavailable or return `atlas_unavailable`, scan `openspec/specs/` and `docs/rfcs/` directly.
 3. Determine which review mode applies:
    - **Mode A — Pre-Proposal (Post-`opsx-explore`):** No target OpenSpec change directory exists yet, or the user asks to review the idea currently being explored in chat.
    - **Mode B — Active Change (Post-`opsx-propose` or Post-`/scaffold`):** An OpenSpec change exists at `openspec/changes/<name>/`. Read all present artifacts:
